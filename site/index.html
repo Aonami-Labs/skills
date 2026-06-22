@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0E32E8" />
+  <title>Skills · by Aonami Labs</title>
+  <meta name="description" content="Lean agent skills from Aonami Labs. Install once. Reach for one when you need it. Built on the open SKILL.md standard." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Khand:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue:#0E32E8; --indigo:#043EDB; --light-blue:#8FA7FF; --lavender:#8A9BEF;
+      --glow-soft:rgba(14,50,232,.18); --glow-faint:rgba(14,50,232,.08);
+      --white:#FFFFFF; --cloud:#F4F4F6; --pill:#E8E8EA; --line:#C9CBD2;
+      --muted:#6B7280; --soft-black:#111217; --ink:#090A0F;
+      --success:#16A34A; --success-bg:#E7F6EC; --warning:#B45309; --warning-bg:#FEF3C7;
+      --error:#DC2626; --error-bg:#FCEAEA;
+      --display:'Khand',sans-serif; --body:'Manrope',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font:400 15px/1.55 var(--body); color:var(--ink); background:var(--white); -webkit-font-smoothing:antialiased; }
+    a { color:var(--blue); text-decoration:none; }
+    a:hover { color:var(--indigo); }
+    .wrap { max-width:1140px; margin:0 auto; padding:0 24px; }
+    .eyebrow { font:600 11px/1 var(--body); letter-spacing:.12em; text-transform:uppercase; color:var(--blue); }
+    .eyebrow-muted { color:var(--muted); }
+    .mono { font-family:var(--mono); font-variant-numeric:tabular-nums; }
+
+    /* ── Nav ─────────────────────────────────────────── */
+    .nav { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+    .nav .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
+    .lockup { display:flex; align-items:center; gap:11px; }
+    .mark { width:34px; height:34px; flex-shrink:0; color:var(--soft-black); }
+    .lockup-text { display:flex; flex-direction:column; gap:2px; line-height:1; }
+    .lockup-name { font:600 22px/1 var(--display); letter-spacing:.01em; color:var(--ink); }
+    .lockup-sub { font:600 9px/1 var(--body); letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+    .nav-links { display:flex; align-items:center; gap:8px; }
+    .nav-links a.txt { font:600 13px/1 var(--body); color:var(--ink); padding:8px 12px; border-radius:999px; }
+    .nav-links a.txt:hover { background:var(--cloud); }
+
+    /* ── Buttons ─────────────────────────────────────── */
+    .btn { display:inline-flex; align-items:center; gap:8px; border-radius:999px; padding:11px 18px; font:600 13px/1 var(--body); letter-spacing:.01em; border:1px solid transparent; transition:all .15s ease; white-space:nowrap; cursor:pointer; }
+    .btn svg { width:14px; height:14px; }
+    .btn-primary { background:var(--soft-black); color:#fff; }
+    .btn-primary:hover { color:#fff; transform:translateY(-1px); box-shadow:0 10px 24px -12px rgba(9,10,15,.5); }
+    .btn-blue { background:var(--blue); color:#fff; }
+    .btn-blue:hover { background:var(--indigo); color:#fff; }
+    .btn-outline { background:#fff; color:var(--ink); border-color:var(--line); }
+    .btn-outline:hover { border-color:var(--blue); color:var(--ink); }
+
+    /* ── Chips ───────────────────────────────────────── */
+    .chip { display:inline-flex; align-items:center; gap:6px; height:22px; padding:0 10px; border-radius:999px; font:600 11px/1 var(--body); text-transform:uppercase; letter-spacing:.08em; }
+    .chip-blue { background:var(--glow-faint); color:var(--blue); }
+    .chip-grey { background:var(--pill); color:var(--ink); }
+    .chip-warn { background:var(--warning-bg); color:var(--warning); }
+    .chip-success { background:var(--success-bg); color:var(--success); }
+    .dot { width:7px; height:7px; border-radius:999px; background:var(--success); box-shadow:0 0 0 3px var(--success-bg); }
+
+    /* ── Hero ────────────────────────────────────────── */
+    .hero { padding:96px 0 72px; background:
+        radial-gradient(680px 360px at 78% -8%, var(--glow-faint), transparent 60%); }
+    .hero .eyebrow { margin-bottom:18px; }
+    .h-hero { font:600 clamp(44px,6vw,82px)/1.02 var(--display); letter-spacing:-.01em; color:var(--ink); }
+    .h-hero .b { color:var(--blue); }
+    .sub { font:400 18px/1.55 var(--body); color:var(--muted); max-width:560px; margin:22px 0 0; }
+    .hero-cta { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+    .hero-stats { display:flex; flex-wrap:wrap; gap:34px; margin-top:48px; padding-top:30px; border-top:1px solid var(--line); }
+    .stat .num { font:600 40px/1 var(--display); letter-spacing:-.02em; color:var(--ink); }
+    .stat .lbl { font:600 11px/1 var(--body); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-top:6px; }
+
+    /* ── Install ─────────────────────────────────────── */
+    .section { padding:84px 0; }
+    .section-cloud { background:var(--cloud); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .sec-head { margin-bottom:36px; }
+    .sec-head .eyebrow { margin-bottom:12px; }
+    .h-section { font:600 clamp(32px,4vw,48px)/1.05 var(--display); letter-spacing:-.01em; color:var(--ink); }
+    .sec-head .sub { margin-top:14px; }
+
+    .terminal { background:var(--soft-black); border-radius:18px; overflow:hidden; box-shadow:0 30px 60px -30px rgba(9,10,15,.4); }
+    .term-bar { display:flex; align-items:center; gap:8px; padding:13px 16px; border-bottom:1px solid rgba(255,255,255,.08); }
+    .term-bar .tdot { width:11px; height:11px; border-radius:999px; background:rgba(255,255,255,.18); }
+    .term-bar .tname { margin-left:8px; font:500 11px/1 var(--mono); color:rgba(255,255,255,.4); letter-spacing:.04em; }
+    .term-body { padding:20px 22px; font:400 13.5px/2 var(--mono); color:#e6e8ef; overflow-x:auto; }
+    .term-body .cmd { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .term-body .ln { white-space:pre; }
+    .term-body .pr { color:var(--light-blue); user-select:none; }
+    .term-body .cm { color:rgba(255,255,255,.4); }
+    .copy { flex-shrink:0; background:rgba(255,255,255,.08); color:rgba(255,255,255,.7); border:none; border-radius:8px; padding:5px 10px; font:600 10px/1 var(--body); letter-spacing:.08em; text-transform:uppercase; cursor:pointer; transition:all .15s ease; }
+    .copy:hover { background:rgba(255,255,255,.16); color:#fff; }
+    .copy.ok { background:rgba(34,197,94,.22); color:#4ade80; }
+    .install-note { margin-top:18px; font-size:14px; color:var(--muted); }
+    .install-note code { font-family:var(--mono); font-size:12.5px; background:var(--white); border:1px solid var(--line); padding:1px 6px; border-radius:6px; color:var(--ink); }
+
+    /* ── Catalogue ───────────────────────────────────── */
+    .pack { margin-bottom:56px; }
+    .pack:last-child { margin-bottom:0; }
+    .pack-head { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:6px; }
+    .pack-name { font:500 15px/1 var(--mono); color:var(--ink); }
+    .pack-tag { font-size:14px; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:22px; }
+    .card { background:var(--white); border:1px solid var(--line); border-radius:18px; padding:24px; transition:all .25s ease; display:flex; flex-direction:column; }
+    .card:hover { border-color:var(--blue); box-shadow:0 10px 30px -12px var(--glow-soft); transform:translateY(-1px); }
+    .card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:13px; }
+    .card-name { font:500 15px/1 var(--mono); color:var(--ink); }
+    .card-tags { display:flex; gap:6px; flex-wrap:wrap; }
+    .card-desc { font-size:14px; line-height:1.55; color:var(--muted); flex:1; }
+    .card-foot { margin-top:18px; padding-top:15px; border-top:1px solid var(--line); }
+    .card-foot .lbl { font:600 10px/1 var(--body); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:8px; }
+    .invoke { display:inline-flex; align-items:center; gap:7px; background:var(--cloud); border:1px solid var(--line); border-radius:999px; padding:7px 13px; font:400 12.5px/1 var(--mono); color:var(--ink); }
+    .invoke svg { width:13px; height:13px; color:var(--blue); flex-shrink:0; }
+
+    /* ── Principle / why ─────────────────────────────── */
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start; }
+    .prose p { color:var(--muted); margin-bottom:16px; max-width:520px; }
+    .prose p:last-child { margin-bottom:0; }
+    .prose strong { color:var(--ink); font-weight:600; }
+    .principle { background:var(--soft-black); color:#fff; border-radius:22px; padding:34px; }
+    .principle .eyebrow { color:var(--light-blue); margin-bottom:14px; }
+    .principle h3 { font:600 26px/1.15 var(--display); letter-spacing:-.005em; margin-bottom:14px; }
+    .principle p { font-size:14px; line-height:1.6; color:rgba(255,255,255,.7); }
+    .bars { display:flex; flex-direction:column; gap:14px; margin-top:24px; }
+    .bar { display:flex; align-items:flex-start; gap:12px; }
+    .bar .ic { width:30px; height:30px; flex-shrink:0; border-radius:999px; background:rgba(143,167,255,.16); display:grid; place-items:center; color:var(--light-blue); }
+    .bar .ic svg { width:15px; height:15px; }
+    .bar .bt { font:600 13px/1.3 var(--body); color:#fff; }
+    .bar .bb { font-size:12.5px; line-height:1.45; color:rgba(255,255,255,.6); margin-top:3px; }
+
+    /* ── Footer ──────────────────────────────────────── */
+    footer { border-top:1px solid var(--line); padding:48px 0 56px; }
+    .foot-grid { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+    .foot-links { display:flex; gap:22px; flex-wrap:wrap; font-size:13px; }
+    .foot-links a { color:var(--ink); }
+    .foot-links a:hover { color:var(--blue); }
+    .disclaimer { margin-top:28px; padding-top:24px; border-top:1px solid var(--line); font-size:12.5px; line-height:1.6; color:var(--muted); max-width:760px; }
+
+    @media (max-width:860px){
+      .grid,.two { grid-template-columns:1fr; gap:18px; }
+      .two { gap:36px; }
+      .nav-links a.txt { display:none; }
+      .hero { padding:64px 0 56px; }
+      .hero-stats { gap:24px; }
+    }
+    @media (prefers-reduced-motion:reduce){ *{ transition:none!important; } html{ scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+
+  <!-- wave mark, reused via <use> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="wave" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <circle cx="24" cy="24" r="21" stroke-width="2"/>
+        <path d="M7 24c3.4 0 3.4-6 6.8-6s3.4 6 6.8 6 3.4-6 6.8-6 3.4 6 6.8 6 3.4-6 6.8-6"/>
+        <path d="M9 31c3 0 3-5 6-5s3 5 6 5 3-5 6-5 3 5 6 5 3-5 6-5" opacity=".55"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- ── Nav ── -->
+  <header class="nav">
+    <div class="wrap">
+      <div class="lockup">
+        <svg class="mark"><use href="#wave"/></svg>
+        <span class="lockup-text">
+          <span class="lockup-name">Skills</span>
+          <span class="lockup-sub">By Aonami Labs</span>
+        </span>
+      </div>
+      <nav class="nav-links">
+        <a class="txt" href="#install">Install</a>
+        <a class="txt" href="#catalogue">Catalogue</a>
+        <a class="txt" href="#why">Why</a>
+        <a class="btn btn-outline" href="https://github.com/aonami-labs/skills" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49l-.01-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.4 9.4 0 0112 6.84c.85 0 1.71.12 2.51.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.59.69.49A10.02 10.02 0 0022 12.25C22 6.58 17.52 2 12 2z"/></svg>
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Agent Skills · The open SKILL.md standard</div>
+      <h1 class="h-hero">Lean agent skills.<br/>Install once.<br/><span class="b">Reach for one when you need it.</span></h1>
+      <p class="sub">A small, curated marketplace from Aonami Labs. Each skill does one thing, carries no heavy dependencies, and loads only when it's relevant.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#install">Install the marketplace
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-outline" href="#catalogue">Browse the catalogue</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="num mono">2</div><div class="lbl">Packs</div></div>
+        <div class="stat"><div class="num mono" id="stat-skills">13</div><div class="lbl">Skills</div></div>
+        <div class="stat"><div class="num mono">0</div><div class="lbl">Dependencies</div></div>
+        <div class="stat"><div class="num mono">5</div><div class="lbl">Agents supported</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Install ── -->
+  <section class="section section-cloud" id="install">
+    <div class="wrap">
+      <div class="two">
+        <div class="sec-head" style="margin:0;">
+          <div class="eyebrow">Install</div>
+          <h2 class="h-section">Two commands, then mention it.</h2>
+          <p class="sub">Add the marketplace, install the pack(s) you want, and call any skill by name. No build step, no config.</p>
+          <p class="install-note">Not on Claude Code? <code>SKILL.md</code> is an open standard — point Codex CLI, Cursor, Gemini CLI, or Copilot at <code>plugins/**/skills</code>.</p>
+        </div>
+        <div class="terminal">
+          <div class="term-bar"><span class="tdot"></span><span class="tdot"></span><span class="tdot"></span><span class="tname">claude code</span></div>
+          <div class="term-body">
+            <div class="cmd"><span class="ln"><span class="pr">$ </span>/plugin marketplace add aonami-labs/skills</span><button class="copy" data-copy="/plugin marketplace add aonami-labs/skills">Copy</button></div>
+            <div class="cmd"><span class="ln"><span class="pr">$ </span>/plugin install aonami-productivity@aonami-labs</span><button class="copy" data-copy="/plugin install aonami-productivity@aonami-labs">Copy</button></div>
+            <div class="cmd"><span class="ln"><span class="pr">$ </span>/plugin install aonami-indiastack@aonami-labs</span><button class="copy" data-copy="/plugin install aonami-indiastack@aonami-labs">Copy</button></div>
+            <div class="ln cm" style="margin-top:8px;"># then just ask —</div>
+            <div class="ln cm">› "use consent-decoder on this JWS"</div>
+            <div class="ln cm">› "turn this into a table"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Catalogue ── -->
+  <section class="section" id="catalogue">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Catalogue</div>
+        <h2 class="h-section" id="cat-heading">Thirteen skills. Two packs.</h2>
+      </div>
+
+      <!-- Productivity -->
+      <div class="pack">
+        <div class="pack-head">
+          <span class="pack-name">aonami-productivity</span>
+          <span class="pack-tag">— everyday skills</span>
+        </div>
+        <div class="grid" id="grid-prod"></div>
+      </div>
+
+      <!-- India Stack -->
+      <div class="pack">
+        <div class="pack-head">
+          <span class="pack-name">aonami-indiastack</span>
+          <span class="pack-tag">— India Stack developer skills</span>
+        </div>
+        <div class="grid" id="grid-india"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Why ── -->
+  <section class="section section-cloud" id="why">
+    <div class="wrap">
+      <div class="two">
+        <div>
+          <div class="sec-head" style="margin-bottom:22px;">
+            <div class="eyebrow">Why these exist</div>
+            <h2 class="h-section">Our own tools, released.</h2>
+          </div>
+          <div class="prose">
+            <p>Aonami Labs builds internal tools and releases them for developers to use, fork, and improve. These skills are the small, sharp pieces of our own workflow — drop them into your agent and get value in seconds, not set up a framework.</p>
+            <p>The <strong>India Stack</strong> skills are built on India's open digital public infrastructure — Account Aggregator / DEPA and UPI. Those rails belong to the ecosystem (RBI/ReBIT, NPCI, Sahamati and the wider community); we contribute developer tooling on top, and welcome collaboration.</p>
+            <p>A note on honesty: skills that <strong>decode</strong> do not <strong>verify</strong>. <code style="font-family:var(--mono);font-size:13px;">consent-decoder</code> reads an artefact and tells you what it says — it does not check the signature's authenticity. The skills state what they don't do, on purpose.</p>
+          </div>
+        </div>
+        <div class="principle">
+          <div class="eyebrow">The quality bar</div>
+          <h3>One thing, done well.</h3>
+          <p>Every skill in this marketplace clears the same four lines before it ships.</p>
+          <div class="bars">
+            <div class="bar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></svg></span><div><div class="bt">Lean</div><div class="bb">Zero or minimal dependencies. No framework to adopt.</div></div></div>
+            <div class="bar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></svg></span><div><div class="bt">Deterministic core, AI narrates</div><div class="bb">Where there's logic, it's auditable and shown — the model explains, it doesn't invent.</div></div></div>
+            <div class="bar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></svg></span><div><div class="bt">Honest scope</div><div class="bb">Each skill says what it does — and what it doesn't.</div></div></div>
+            <div class="bar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></svg></span><div><div class="bt">Self-contained</div><div class="bb">No network calls. Works on what you paste in.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="lockup">
+          <svg class="mark"><use href="#wave"/></svg>
+          <span class="lockup-text">
+            <span class="lockup-name">Skills</span>
+            <span class="lockup-sub">By Aonami Labs</span>
+          </span>
+        </div>
+        <div class="foot-links">
+          <a href="https://github.com/aonami-labs/skills" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/aonami-labs/skills/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+          <a href="https://labs.aonamitech.com" target="_blank" rel="noopener">Aonami Labs</a>
+          <a href="https://github.com/aonami-labs/skills/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+        </div>
+      </div>
+      <p class="disclaimer">
+        These skills decode, analyse, summarise, and generate — they do not verify cryptographic signatures, validate identities, or give legal, financial, or credit advice. <strong style="color:var(--ink);font-weight:600;">consent-decoder</strong> and <strong style="color:var(--ink);font-weight:600;">upi-link-decoder</strong> decode only and never confirm authenticity. <strong style="color:var(--ink);font-weight:600;">contract-auditor</strong> is a plain-language review, not legal advice. <strong style="color:var(--ink);font-weight:600;">aa-testdata-generator</strong> and <strong style="color:var(--ink);font-weight:600;">testdata-forge</strong> produce synthetic data only.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Single source of truth — mirrors the SKILL.md descriptions.
+    const SKILLS = {
+      prod: [
+        { name:'text-to-table', tags:[], desc:'Messy pasted text — lists, receipts, leads, citations — into a clean, typed table. Outputs Markdown + CSV, and flags ambiguous rows instead of guessing.', invoke:'make this a table' },
+        { name:'contract-auditor', tags:[['warn','Not legal advice']], desc:'Summarises a contract or policy, lists obligations, deadlines & amounts, and flags auto-renewal / liability clauses — each citing the clause it came from.', invoke:'audit this contract' },
+        { name:'meeting-to-actions', tags:[], desc:'Turns raw notes or a transcript into a summary, a decisions list, and an owner · task · due action table. Copy-ready checklist included.', invoke:'pull action items from these notes' },
+        { name:'testdata-forge', tags:[['grey','Synthetic only']], desc:'Realistic synthetic test data for any described schema — users, orders, events — as JSON/CSV, with referential integrity and a seed for reproducibility.', invoke:'generate 50 fake orders' },
+        { name:'csv-profiler', tags:[['grey','Describes · no clean']], desc:'Profile a CSV or dataset — per-column type, nulls, distributions, top values — and flag data-quality issues like mixed types, outliers, and lost leading zeros. Describes; never modifies.', invoke:'profile this CSV' },
+        { name:'changelog-writer', tags:[], desc:'Turn commits or merged PRs into a grouped changelog — Added / Changed / Fixed / … — following Keep a Changelog, with a suggested SemVer bump. Won\'t invent changes.', invoke:'write release notes from these commits' },
+        { name:'email-drafter', tags:[], desc:'Draft a new email or reply from a brief or a pasted thread, in your tone and length. Returns subject options, a TL;DR, and a ready-to-send body. Drafts; doesn\'t send.', invoke:'reply declining this, stay warm' },
+        { name:'diff-summarizer', tags:[['warn','Reads · no run']], desc:'Turn a git diff or PR into a review-ready summary grouped by area, with risk callouts — breaking changes, migrations, missing tests — and a suggested PR title + description.', invoke:'summarise this diff into a PR' },
+        { name:'api-mock-generator', tags:[['grey','Synthetic only']], desc:'Generate mock API responses from an endpoint or schema — the success payload plus error and edge states (4xx/5xx, empty, paginated), seeded and consistent. Doesn\'t call the API.', invoke:'mock responses for GET /orders' },
+      ],
+      india: [
+        { name:'consent-decoder', tags:[['blue','Flagship'],['warn','Decodes · no verify']], desc:'Decode an AA/DEPA consent artefact — JSON, full wrapper, or signed JWS — into plain English: who wants the data, what, why, how often, how long, and retention. Flags broad scope & indefinite retention.', invoke:'decode this consent artefact' },
+        { name:'aa-statement-analyzer', tags:[], desc:'ReBIT deposit statement → monthly cashflow, detected income & regularity, recurring obligations, FOIR, surplus, risk flags, and a transparent cashflow score that shows the math.', invoke:'analyze this AA statement' },
+        { name:'aa-testdata-generator', tags:[['grey','Synthetic only']], desc:'Schema-valid ReBIT deposit test data (Profile / Summary / Transactions) in XML + JSON, with reconciling balances — from a profile like salaried, gig, or MSME.', invoke:'generate AA test data for a thin-file user' },
+        { name:'upi-link-decoder', tags:[['warn','No identity check']], desc:'Parse a upi://pay link or QR intent into "you\'re about to pay X to Y". Flags an editable or missing amount and a missing payee name.', invoke:'decode this UPI link' },
+      ],
+    };
+
+    const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
+    const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+    function card(s){
+      const tags = s.tags.map(([k,t]) =>
+        `<span class="chip chip-${k==='warn'?'warn':k==='blue'?'blue':k==='success'?'success':'grey'}">${esc(t)}</span>`).join('');
+      return `<article class="card">
+        <div class="card-top"><span class="card-name">${esc(s.name)}</span><span class="card-tags">${tags}</span></div>
+        <p class="card-desc">${esc(s.desc)}</p>
+        <div class="card-foot"><span class="lbl">Try it</span>
+          <span class="invoke">${arrow}${esc(s.invoke)}</span>
+        </div>
+      </article>`;
+    }
+    document.getElementById('grid-prod').innerHTML = SKILLS.prod.map(card).join('');
+    document.getElementById('grid-india').innerHTML = SKILLS.india.map(card).join('');
+
+    // Keep counts honest — derive from the data, never hard-code.
+    const total = SKILLS.prod.length + SKILLS.india.length;
+    const words = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty'];
+    document.getElementById('stat-skills').textContent = total;
+    document.getElementById('cat-heading').textContent = `${words[total] || total} skills. Two packs.`;
+
+    // Copy buttons
+    document.querySelectorAll('.copy').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy);
+          const t = btn.textContent; btn.textContent = 'Copied'; btn.classList.add('ok');
+          setTimeout(() => { btn.textContent = t; btn.classList.remove('ok'); }, 1400);
+        } catch (e) { /* clipboard blocked under file:// in some browsers */ }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "aonami-indiastack",
+  "version": "0.1.0",
+  "description": "India Stack developer skills: decode AA/DEPA consent artefacts, analyse Account Aggregator statements, generate AA test data, decode UPI links.",
+  "author": { "name": "Aonami Labs", "url": "https://labs.aonamitech.com" },
+  "license": "MIT"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "aonami-labs",
+  "owner": { "name": "Aonami Labs", "url": "https://labs.aonamitech.com" },
+  "metadata": {
+    "description": "Lean, install-and-go agent skills from Aonami Labs — general productivity + India Stack tooling.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "aonami-productivity",
+      "source": "./plugins/aonami-productivity",
+      "description": "Everyday agent skills: messy text to tables, contract auditing, meeting notes to actions, synthetic test data, CSV profiling, changelogs, email drafts, diff summaries, and API mocks."
+    },
+    {
+      "name": "aonami-indiastack",
+      "source": "./plugins/aonami-indiastack",
+      "description": "India Stack developer skills: decode AA/DEPA consent artefacts, analyse Account Aggregator statements, generate AA test data, decode UPI links."
+    }
+  ]
+}

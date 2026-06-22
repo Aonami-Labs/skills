@@ -1,0 +1,7 @@
+{
+  "name": "aonami-productivity",
+  "version": "0.1.0",
+  "description": "Everyday agent skills: messy text to tables, contract auditing, meeting notes to actions, synthetic test data, CSV profiling, changelogs, email drafts, diff summaries, and API mocks.",
+  "author": { "name": "Aonami Labs", "url": "https://labs.aonamitech.com" },
+  "license": "MIT"
+}

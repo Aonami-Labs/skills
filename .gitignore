@@ -1,0 +1,17 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.sw?
+
+# Node (scripts are stdlib-only, but guard against local installs)
+node_modules/
+*.log
+npm-debug.log*
+
+# Local env / scratch
+.env
+.env.local
+*.local
